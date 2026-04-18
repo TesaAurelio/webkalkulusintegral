@@ -1,0 +1,560 @@
+/* ================================================================
+   STYLE.CSS — Kalkulator Tali Sepatu Uis Nipes Karo
+   Versi 3 — Full rebuild dengan background per halaman
+================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+/* ── VARIABLES ── */
+:root {
+  --kr:  #8B1A1A;   /* karo red */
+  --kg:  #C8960C;   /* karo gold */
+  --kgl: #E8B820;   /* karo gold light */
+  --kc:  #F5EDD6;   /* karo cream */
+  --kb:  #5C2D0A;   /* karo brown */
+  --kd:  #0D0500;   /* karo dark */
+  --kd2: #180900;
+  --kd3: #241100;
+  --ka:  #D4882B;   /* karo accent */
+  --sw:  260px;     /* sidebar width */
+  --sc:  64px;      /* sidebar collapsed */
+  --fd:  'Cinzel', serif;
+  --fb:  'Crimson Pro', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fb);
+  background: var(--kd);
+  color: var(--kc);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+}
+
+/* ================================================================
+   SIDEBAR
+================================================================ */
+.sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0;
+  width: var(--sw);
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(139,26,26,0.04) 0, rgba(139,26,26,0.04) 40px,
+      transparent 40px, transparent 80px
+    ),
+    linear-gradient(180deg, #1E0A00 0%, #110500 50%, #0A0300 100%);
+  border-right: 1px solid rgba(200,150,12,0.22);
+  display: flex; flex-direction: column;
+  z-index: 500;
+  transition: width 0.32s cubic-bezier(.4,0,.2,1);
+  overflow: hidden;
+}
+.sidebar.collapsed { width: var(--sc); }
+
+/* Karo stripe on left edge */
+.sidebar::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+  background: repeating-linear-gradient(
+    180deg,
+    #8B1A1A 0,  #8B1A1A 10px,
+    #C8960C 10px, #C8960C 20px,
+    #F5EDD6 20px, #F5EDD6 30px,
+    #C8960C 30px, #C8960C 40px,
+    #8B1A1A 40px, #8B1A1A 50px,
+    #0D0500 50px, #0D0500 60px
+  );
+}
+
+/* Toggle button */
+.sb-toggle {
+  position: absolute; top: 20px; right: -16px;
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, #1E0A00, #110500);
+  border: 1px solid rgba(200,150,12,0.45);
+  border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--kg);
+  z-index: 501; transition: transform 0.32s;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.7);
+}
+.sidebar.collapsed .sb-toggle { transform: rotate(180deg); }
+
+/* Brand */
+.sb-brand {
+  padding: 24px 16px 18px 22px;
+  border-bottom: 1px solid rgba(200,150,12,0.14);
+  white-space: nowrap; overflow: hidden;
+}
+.sb-brand .b-logo {
+  display: flex; align-items: center; gap: 12px;
+}
+.sb-brand .b-logo svg { flex-shrink: 0; }
+.sb-brand .b-text { transition: opacity 0.22s; }
+.sb-brand .b-t1 {
+  font-family: var(--fd); font-size: 12px; letter-spacing: 3px;
+  color: var(--kg); display: block; margin-top: 2px;
+}
+.sb-brand .b-t2 {
+  font-size: 9px; letter-spacing: 2px;
+  color: rgba(200,150,12,0.4); display: block; margin-top: 3px;
+}
+.sidebar.collapsed .b-text { opacity: 0; }
+
+/* Nav */
+.sb-nav { flex: 1; padding: 8px 0; overflow-y: auto; }
+.sb-nav::-webkit-scrollbar { width: 2px; }
+.sb-nav::-webkit-scrollbar-thumb { background: rgba(200,150,12,0.2); border-radius: 1px; }
+
+.sb-section {
+  font-family: var(--fd); font-size: 8px; letter-spacing: 3.5px;
+  color: rgba(200,150,12,0.28); text-transform: uppercase;
+  padding: 14px 20px 4px 22px;
+  white-space: nowrap; transition: opacity 0.22s;
+}
+.sidebar.collapsed .sb-section { opacity: 0; }
+
+.sb-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px 12px 22px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.18s ease;
+  white-space: nowrap; overflow: hidden;
+  text-decoration: none; color: inherit; position: relative;
+}
+.sb-item:hover {
+  background: rgba(200,150,12,0.07);
+  border-left-color: rgba(200,150,12,0.38);
+}
+.sb-item.active {
+  background: rgba(139,26,26,0.32);
+  border-left-color: var(--kg);
+}
+.sb-item .si-icon { font-size: 18px; min-width: 22px; text-align: center; flex-shrink: 0; }
+.sb-item .si-label { font-size: 13px; color: rgba(245,237,214,0.72); transition: opacity 0.22s; line-height: 1.3; }
+.sb-item.active .si-label { color: var(--kc); }
+.sidebar.collapsed .si-label { opacity: 0; }
+
+/* Tooltip on collapse */
+.sidebar.collapsed .sb-item::after {
+  content: attr(data-tip);
+  position: absolute; left: calc(var(--sc) + 10px); top: 50%;
+  transform: translateY(-50%);
+  background: #1E0A00; border: 1px solid rgba(200,150,12,0.38);
+  border-radius: 4px; padding: 6px 14px;
+  font-size: 12px; color: var(--kc);
+  white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity 0.15s; z-index: 600;
+}
+.sidebar.collapsed .sb-item:hover::after { opacity: 1; }
+
+.sb-footer {
+  padding: 14px 16px 14px 22px;
+  border-top: 1px solid rgba(200,150,12,0.1);
+  font-size: 8px; color: rgba(200,150,12,0.22);
+  letter-spacing: 2px; font-family: var(--fd);
+  white-space: nowrap; transition: opacity 0.22s;
+}
+.sidebar.collapsed .sb-footer { opacity: 0; }
+
+/* ================================================================
+   MAIN WRAPPER
+================================================================ */
+.main {
+  margin-left: var(--sw); flex: 1; min-height: 100vh;
+  display: flex; flex-direction: column;
+  transition: margin-left 0.32s cubic-bezier(.4,0,.2,1);
+}
+.main.wide { margin-left: var(--sc); }
+
+/* ================================================================
+   PAGE SECTIONS
+================================================================ */
+.page {
+  display: none; flex-direction: column;
+  flex: 1; min-height: 100vh;
+  position: relative;
+}
+.page.on { display: flex; animation: pgIn 0.3s ease; }
+
+@keyframes pgIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── UNIQUE PAGE BACKGROUNDS ── */
+
+/* BERANDA: Tanah Karo landscape — mist, hills, warm earth */
+#pg-home {
+  background:
+    /* Stars / fireflies effect */
+    radial-gradient(1px 1px at 20% 15%, rgba(200,150,12,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 10%, rgba(200,150,12,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 25%, rgba(200,150,12,0.35) 0%, transparent 100%),
+    /* Misty hills */
+    radial-gradient(ellipse 100% 35% at 50% 100%, rgba(92,45,10,0.65) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 18% 88%, rgba(139,26,26,0.38) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 40% at 82% 82%, rgba(92,45,10,0.32) 0%, transparent 58%),
+    /* Mid glow */
+    radial-gradient(ellipse 40% 25% at 50% 40%, rgba(200,150,12,0.055) 0%, transparent 65%),
+    /* Horizontal mist bands */
+    repeating-linear-gradient(180deg,
+      transparent 0, transparent 95px,
+      rgba(200,150,12,0.014) 95px, rgba(200,150,12,0.014) 96px),
+    /* Base gradient */
+    linear-gradient(180deg, #0D0500 0%, #1E0A00 42%, #150700 100%);
+}
+
+/* INPUT: Tenun Karo diagonal weave */
+#pg-input {
+  background:
+    repeating-linear-gradient( 45deg, transparent 0, transparent 15px,
+      rgba(200,150,12,0.02) 15px, rgba(200,150,12,0.02) 16px),
+    repeating-linear-gradient(-45deg, transparent 0, transparent 15px,
+      rgba(139,26,26,0.015) 15px, rgba(139,26,26,0.015) 16px),
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(139,26,26,0.18) 0%, transparent 60%),
+    linear-gradient(160deg, #1C0900 0%, #0E0400 55%, #140700 100%);
+}
+
+/* DIAGRAM: Grid lines like engineering paper */
+#pg-diagram {
+  background:
+    repeating-linear-gradient(90deg,
+      transparent 0, transparent 58px,
+      rgba(200,150,12,0.018) 58px, rgba(200,150,12,0.018) 59px),
+    repeating-linear-gradient(0deg,
+      transparent 0, transparent 58px,
+      rgba(200,150,12,0.012) 58px, rgba(200,150,12,0.012) 59px),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(139,26,26,0.22) 0%, transparent 65%),
+    linear-gradient(135deg, #1C0800 0%, #0E0400 65%, #1E0900 100%);
+}
+
+/* 3D: Deep cosmic with gold aura center */
+#pg-3d {
+  background:
+    radial-gradient(ellipse 60% 60% at 50% 45%, rgba(200,150,12,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 30% at 50% 88%, rgba(92,45,10,0.6) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139,26,26,0.16) 0%, transparent 55%),
+    linear-gradient(180deg, #0A0300 0%, #160700 52%, #0E0400 100%);
+}
+
+/* CALC: Blueprint engineering grid (denser) */
+#pg-calc {
+  background:
+    repeating-linear-gradient(90deg,
+      transparent 0, transparent 28px,
+      rgba(200,150,12,0.028) 28px, rgba(200,150,12,0.028) 29px),
+    repeating-linear-gradient(0deg,
+      transparent 0, transparent 28px,
+      rgba(200,150,12,0.02) 28px, rgba(200,150,12,0.02) 29px),
+    /* Major grid every 5 */
+    repeating-linear-gradient(90deg,
+      transparent 0, transparent 140px,
+      rgba(200,150,12,0.04) 140px, rgba(200,150,12,0.04) 141px),
+    repeating-linear-gradient(0deg,
+      transparent 0, transparent 140px,
+      rgba(200,150,12,0.032) 140px, rgba(200,150,12,0.032) 141px),
+    linear-gradient(160deg, #130600 0%, #1E0900 42%, #0E0400 100%);
+}
+
+/* GRAFIK: Dark with red-gold glow at top */
+#pg-grafik {
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(139,26,26,0.25) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 30% at 80% 50%, rgba(92,45,10,0.2) 0%, transparent 55%),
+    linear-gradient(180deg, #1E0800 0%, #0E0400 100%);
+}
+
+/* RESULT: Warm golden glow radiating from center */
+#pg-result {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(200,150,12,0.1) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 18% 100%, rgba(92,45,10,0.6) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 82% 70%, rgba(139,26,26,0.25) 0%, transparent 55%),
+    linear-gradient(180deg, #1E0900 0%, #0E0400 100%);
+}
+
+/* REF: Parchment diagonal + warm */
+#pg-ref {
+  background:
+    repeating-linear-gradient(45deg, transparent 0, transparent 22px,
+      rgba(200,150,12,0.016) 22px, rgba(200,150,12,0.016) 23px),
+    radial-gradient(ellipse 65% 40% at 50% 0%, rgba(139,26,26,0.2) 0%, transparent 60%),
+    linear-gradient(180deg, #1E0900 0%, #140700 100%);
+}
+
+/* ================================================================
+   KARO DECORATIVE ELEMENTS
+================================================================ */
+.karo-stripe {
+  width: 100%; height: 18px; flex-shrink: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #8B1A1A  0, #8B1A1A  10px,
+    #C8960C  10px, #C8960C  22px,
+    #F5EDD6  22px, #F5EDD6  34px,
+    #C8960C  34px, #C8960C  46px,
+    #8B1A1A  46px, #8B1A1A  58px,
+    #0D0500  58px, #0D0500  68px
+  );
+}
+.karo-zigzag {
+  width: 100%; height: 40px; flex-shrink: 0;
+  background:
+    repeating-linear-gradient( 45deg,
+      transparent 0, transparent 5px,
+      rgba(200,150,12,0.22) 5px, rgba(200,150,12,0.22) 6px),
+    repeating-linear-gradient(-45deg,
+      transparent 0, transparent 5px,
+      rgba(139,26,26,0.18) 5px, rgba(139,26,26,0.18) 6px),
+    #1C0800;
+  border-top:    1px solid rgba(200,150,12,0.32);
+  border-bottom: 1px solid rgba(200,150,12,0.32);
+}
+
+/* ================================================================
+   PAGE HEADER
+================================================================ */
+.pg-header {
+  text-align: center;
+  padding: 2.4rem 1.5rem 1.8rem;
+  position: relative;
+}
+.pg-header::after {
+  content: '';
+  position: absolute; bottom: 0; left: 8%; right: 8%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,150,12,0.38), transparent);
+}
+.pg-ornament {
+  font-size: 15px; color: var(--kg);
+  letter-spacing: 10px; margin-bottom: 12px; opacity: 0.65;
+}
+.pg-header h1 {
+  font-family: var(--fd);
+  font-size: clamp(20px, 3.5vw, 44px);
+  color: var(--kg); letter-spacing: 4px;
+  text-shadow: 0 2px 20px rgba(200,150,12,0.45), 0 0 50px rgba(200,150,12,0.12);
+}
+.pg-header p {
+  font-size: 12px; color: var(--ka);
+  letter-spacing: 4px; text-transform: uppercase; margin-top: 7px;
+}
+
+/* ================================================================
+   CONTAINER & LAYOUT
+================================================================ */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px 56px; }
+
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; }
+.gi { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.3rem; }
+
+@media(max-width:860px) { .g2,.g3 { grid-template-columns: 1fr; } }
+@media(max-width:640px) {
+  .sidebar { width: var(--sc); }
+  .main { margin-left: var(--sc); }
+  .sidebar .b-text,.sidebar .si-label,.sidebar .sb-section,.sidebar .sb-footer { opacity:0; pointer-events:none; }
+}
+
+/* Section heading */
+.sh {
+  font-family: var(--fd); font-size: 10px; letter-spacing: 4px;
+  color: var(--kg); text-transform: uppercase;
+  margin: 2rem 0 1rem;
+  display: flex; align-items: center; gap: 14px;
+}
+.sh::before,.sh::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,150,12,0.35), transparent);
+}
+
+/* ================================================================
+   PANELS
+================================================================ */
+.panel {
+  background: rgba(8,3,0,0.78);
+  border: 1px solid rgba(200,150,12,0.24);
+  border-radius: 5px; padding: 1.4rem 1.6rem;
+  position: relative; backdrop-filter: blur(3px);
+}
+.panel::after {
+  content: ''; position: absolute; inset: 5px;
+  border: 1px solid rgba(200,150,12,0.07);
+  border-radius: 4px; pointer-events: none;
+}
+.pt {
+  font-family: var(--fd); font-size: 10px; letter-spacing: 3px;
+  color: var(--kg); text-transform: uppercase;
+  margin-bottom: 1rem; padding-bottom: 10px;
+  border-bottom: 1px solid rgba(200,150,12,0.16);
+  display: flex; align-items: center; gap: 8px;
+}
+.pt::before { content: '◆'; font-size: 7px; color: var(--kr); }
+
+/* ================================================================
+   FORM CONTROLS
+================================================================ */
+.fg { margin-bottom: 1.1rem; }
+.fl {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; color: var(--ka);
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 7px;
+}
+.fl .fv { font-family: var(--fd); font-size: 13px; color: var(--kg); letter-spacing: 1px; }
+
+input[type=range] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 4px;
+  background: rgba(200,150,12,0.2); border-radius: 2px;
+  outline: none; cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--kg); border: 2px solid #0D0500;
+  cursor: pointer; box-shadow: 0 0 10px rgba(200,150,12,0.7);
+  transition: transform 0.1s;
+}
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+select {
+  width: 100%;
+  background: rgba(6,2,0,0.92);
+  border: 1px solid rgba(200,150,12,0.3); border-radius: 4px;
+  color: var(--kc); padding: 10px 12px;
+  font-family: var(--fb); font-size: 14px;
+  cursor: pointer; outline: none; margin-top: 6px;
+  transition: border-color 0.2s;
+}
+select:focus { border-color: var(--kg); }
+select option { background: #180900; }
+
+/* Explanation box */
+.xbox {
+  margin-top: 9px; padding: 10px 14px;
+  background: rgba(139,26,26,0.1);
+  border-left: 2px solid rgba(200,150,12,0.42);
+  border-radius: 0 4px 4px 0;
+  font-size: 12px; color: rgba(245,237,214,0.55); line-height: 1.8; font-style: italic;
+}
+.xbox strong { color: rgba(200,150,12,0.75); font-style: normal; }
+
+/* ================================================================
+   LACING TABS
+================================================================ */
+.ltabs { display: flex; gap: 8px; margin-bottom: 1.2rem; flex-wrap: wrap; }
+.ltab {
+  flex: 1; min-width: 110px; padding: 11px 8px;
+  background: rgba(139,26,26,0.14);
+  border: 1px solid rgba(139,26,26,0.42); border-radius: 4px;
+  color: var(--ka); font-family: var(--fb); font-size: 13px;
+  cursor: pointer; text-align: center; transition: all 0.2s ease;
+}
+.ltab:hover:not(.on) { background: rgba(139,26,26,0.3); color: var(--kc); }
+.ltab.on { background: rgba(139,26,26,0.58); border-color: var(--kg); color: var(--kc); }
+
+/* ================================================================
+   CANVAS
+================================================================ */
+canvas.sc {
+  width: 100%; height: auto; display: block;
+  border: 1px solid rgba(200,150,12,0.18); border-radius: 4px; background: #040100;
+}
+
+/* ================================================================
+   HERO CARDS (Home)
+================================================================ */
+.hcard {
+  background: rgba(8,3,0,0.82); border: 1px solid rgba(200,150,12,0.22);
+  border-radius: 5px; padding: 1.5rem; text-align: center;
+  cursor: pointer; transition: all 0.22s ease; backdrop-filter: blur(3px);
+}
+.hcard:hover {
+  background: rgba(139,26,26,0.22); border-color: rgba(200,150,12,0.48);
+  transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+}
+.hcard .hci { font-size: 36px; color: var(--kg); margin-bottom: 12px; }
+
+/* ================================================================
+   QUICK STAT CARDS
+================================================================ */
+.qstat {
+  background: rgba(0,0,0,0.52); border: 1px solid rgba(200,150,12,0.2);
+  border-radius: 4px; padding: 16px; text-align: center;
+}
+.qstat.hi { background: rgba(139,26,26,0.32); border-color: rgba(200,150,12,0.42); }
+.qstat .qv { font-family: var(--fd); font-size: 32px; color: var(--kg); text-shadow: 0 0 14px rgba(200,150,12,0.4); }
+.qstat .ql { font-size: 9px; color: rgba(200,150,12,0.38); text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; }
+
+/* ================================================================
+   RESULT HERO
+================================================================ */
+.rhero {
+  background: rgba(139,26,26,0.24); border: 1px solid rgba(200,150,12,0.48);
+  border-radius: 5px; padding: 1.8rem; text-align: center; position: relative; overflow: hidden;
+}
+.rhero::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, transparent 0, transparent 8px,
+    rgba(200,150,12,0.022) 8px, rgba(200,150,12,0.022) 9px);
+}
+.rhero .rl { font-size: 10px; letter-spacing: 3px; color: rgba(212,136,43,0.62); text-transform: uppercase; font-family: var(--fd); margin-bottom: 4px; }
+.rhero .rn { font-family: var(--fd); font-size: clamp(54px,9vw,88px); color: var(--kg); line-height: 1; text-shadow: 0 2px 30px rgba(200,150,12,0.58); }
+.rhero .ru { font-size: 17px; color: var(--ka); margin-top: 4px; }
+.rhero .rb { display: inline-block; margin-top: 15px; background: rgba(139,26,26,0.52); border: 1px solid rgba(200,150,12,0.48); border-radius: 22px; padding: 7px 24px; font-size: 13px; color: var(--kg); font-family: var(--fd); letter-spacing: 2px; }
+
+.sgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 13px; }
+.scard { background: rgba(0,0,0,0.45); border: 1px solid rgba(200,150,12,0.13); border-radius: 4px; padding: 10px; text-align: center; }
+.scard .sv { font-family: var(--fd); font-size: 17px; color: var(--kg); }
+.scard .sl { font-size: 9px; color: rgba(200,150,12,0.4); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 3px; }
+
+/* ================================================================
+   CALCULATION STEPS
+================================================================ */
+.cstep {
+  background: rgba(0,0,0,0.45); border-left: 3px solid var(--kr);
+  border-radius: 0 5px 5px 0; padding: 15px 18px; margin-bottom: 11px;
+  transition: border-left-color 0.2s;
+}
+.cstep:hover { border-left-color: var(--kg); }
+.cstep .csn { font-family: var(--fd); font-size: 9px; letter-spacing: 3px; color: rgba(200,150,12,0.42); text-transform: uppercase; margin-bottom: 7px; }
+.cstep .csf { font-size: 16px; color: var(--kg); font-style: italic; line-height: 1.9; }
+.cstep .csv { font-size: 13px; color: rgba(245,237,214,0.6); margin-top: 6px; line-height: 1.8; }
+.cstep .csr { display: inline-block; margin-top: 9px; background: rgba(200,150,12,0.12); border-radius: 4px; padding: 6px 14px; font-family: var(--fd); font-size: 14px; color: var(--kgl); }
+.cstep.final { border-left-color: var(--kg); background: rgba(200,150,12,0.07); }
+
+.empty { text-align: center; padding: 44px; color: rgba(200,150,12,0.3); font-style: italic; font-size: 14px; }
+
+/* ================================================================
+   CHART CARDS
+================================================================ */
+.ccrd { background: rgba(6,2,0,0.82); border: 1px solid rgba(200,150,12,0.22); border-radius: 5px; padding: 1.1rem; backdrop-filter: blur(3px); }
+.ccrd .ct { font-family: var(--fd); font-size: 10px; letter-spacing: 3px; color: var(--kg); text-transform: uppercase; margin-bottom: 5px; }
+.ccrd .cd { font-size: 11px; color: rgba(200,150,12,0.42); margin-bottom: 10px; font-style: italic; line-height: 1.5; }
+.cw { position: relative; height: 205px; }
+
+/* ================================================================
+   LACING INFO BOX
+================================================================ */
+.lbox { margin-top: 10px; font-size: 13px; color: rgba(245,237,214,0.5); line-height: 1.8; border-left: 2px solid var(--kr); padding-left: 12px; font-style: italic; }
+
+/* ================================================================
+   CTA BUTTON
+================================================================ */
+.ctabtn {
+  display: inline-block;
+  background: rgba(139,26,26,0.42); border: 1px solid rgba(200,150,12,0.48); border-radius: 4px;
+  color: var(--kg); padding: 12px 34px;
+  font-family: var(--fd); font-size: 11px; letter-spacing: 3px;
+  cursor: pointer; transition: all 0.22s;
+}
+.ctabtn:hover { background: rgba(139,26,26,0.68); border-color: var(--kgl); color: var(--kgl); box-shadow: 0 0 18px rgba(200,150,12,0.22); }
+
+/* ================================================================
+   FOOTER
+================================================================ */
+footer { text-align: center; padding: 14px; font-size: 9px; color: rgba(200,150,12,0.24); letter-spacing: 2px; font-family: var(--fd); border-top: 1px solid rgba(200,150,12,0.1); margin-top: auto; }

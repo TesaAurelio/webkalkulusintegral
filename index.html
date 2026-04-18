@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kalkulator Tali Sepatu — Uis Nipes Karo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👟</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css"/>
+
+  <!-- Our CSS -->
+   <link rel="stylesheet" href="style.css"/>
+ <!-- Our CSS -->
+ <script src="calculator.js"></script> 
+ <script src="visualizer.js"></script> 
+ 
+</head>
+<body>
+
+<!-- ================================================
+     SIDEBAR
+================================================ -->
+<nav class="sidebar" id="sidebar">
+  <button class="sb-toggle" id="sbToggle" title="Buka/Tutup">&#9664;</button>
+
+  <div class="sb-brand">
+    <div class="b-logo">
+      <!-- SVG ikon sepatu — tidak ada badge/angka -->
+      <svg width="26" height="26" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 20 Q4 10 12 10 L30 10 Q36 10 38 16 L38 22 Q38 24 36 24 L4 24 Q2 24 2 22 Z" stroke="#C8960C" stroke-width="1.5" fill="rgba(139,26,26,0.3)"/>
+        <path d="M12 10 L14 4 L20 4 L22 10" stroke="#C8960C" stroke-width="1.2" fill="none"/>
+        <!-- Laces criss-cross -->
+        <line x1="14" y1="10" x2="20" y2="14" stroke="#C8960C" stroke-width="1"/>
+        <line x1="20" y1="10" x2="14" y2="14" stroke="#C8960C" stroke-width="1"/>
+        <line x1="14" y1="14" x2="20" y2="18" stroke="#C8960C" stroke-width="1"/>
+        <line x1="20" y1="14" x2="14" y2="18" stroke="#C8960C" stroke-width="1"/>
+        <!-- Sole -->
+        <path d="M2 22 Q20 27 38 22" stroke="#8B1A1A" stroke-width="2.5" fill="none"/>
+      </svg>
+      <div class="b-text">
+        <span class="b-t1">UIS NIPES</span>
+        <span class="b-t2">BATAK KARO · KALKULUS</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb-nav">
+    <div class="sb-section">Fitur Utama</div>
+    <a class="sb-item active" data-page="pg-home"    data-tip="Beranda"          onclick="go('pg-home',this)"><span class="si-icon">⌂</span><span class="si-label">Beranda</span></a>
+    <a class="sb-item"        data-page="pg-input"   data-tip="Input Parameter"  onclick="go('pg-input',this)"><span class="si-icon">⊞</span><span class="si-label">Input Parameter</span></a>
+    <a class="sb-item"        data-page="pg-diagram" data-tip="Diagram Lacing"   onclick="go('pg-diagram',this)"><span class="si-icon">✦</span><span class="si-label">Diagram Lacing</span></a>
+    <a class="sb-item"        data-page="pg-3d"      data-tip="Sepatu 3D"        onclick="go('pg-3d',this)"><span class="si-icon">◈</span><span class="si-label">Sepatu 3D</span></a>
+    <div class="sb-section">Matematika</div>
+    <a class="sb-item"        data-page="pg-calc"    data-tip="Perhitungan"      onclick="go('pg-calc',this)"><span class="si-icon">∫</span><span class="si-label">Perhitungan Integral</span></a>
+    <a class="sb-item"        data-page="pg-grafik"  data-tip="Grafik Kurva"     onclick="go('pg-grafik',this)"><span class="si-icon">⌇</span><span class="si-label">Grafik Kurva</span></a>
+    <a class="sb-item"        data-page="pg-result"  data-tip="Hasil"            onclick="go('pg-result',this)"><span class="si-icon">◉</span><span class="si-label">Hasil &amp; Rekomendasi</span></a>
+    <div class="sb-section">Referensi</div>
+    <a class="sb-item"        data-page="pg-ref"     data-tip="Referensi"        onclick="go('pg-ref',this)"><span class="si-icon">⊟</span><span class="si-label">Referensi Ilmiah</span></a>
+  </div>
+
+  <div class="sb-footer">FMIPA · ILMU KOMPUTER</div>
+</nav>
+
+<!-- ================================================
+     MAIN
+================================================ -->
+<div class="main" id="main">
+
+<!-- ========== BERANDA ========== -->
+<section class="page on" id="pg-home">
+  <div class="karo-stripe"></div>
+  <div class="karo-zigzag"></div>
+  <div class="pg-header">
+    <div class="pg-ornament">✦ &nbsp; ✧ &nbsp; ✦ &nbsp; ✧ &nbsp; ✦</div>
+    <h1>KALKULATOR PANJANG TALI SEPATU</h1>
+    <p>Uis Nipes · Batak Karo · Kalkulus Integral · Arc Length</p>
+  </div>
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:2.2rem;">
+      <div style="display:inline-block;background:rgba(8,3,0,0.85);border:1px solid rgba(200,150,12,0.38);border-radius:5px;padding:16px 36px;backdrop-filter:blur(4px);">
+        <div style="font-size:13px;color:rgba(245,237,214,0.6);">Berdasarkan <strong style="color:var(--kg)">Purcell Edisi 9 Jilid 1 — Bab 5: Length of Plane Curve (§5.4, hlm.302)</strong></div>
+        <div style="font-size:26px;color:var(--kg);font-style:italic;margin-top:9px;font-family:var(--fb)">L = ∫<sub>a</sub><sup>b</sup> √[ 1 + (dy/dx)² ] dx</div>
+        <div style="font-size:11px;color:rgba(200,150,12,0.42);margin-top:7px;letter-spacing:1px">Purcell, E.J., Varberg, D., &amp; Rigdon, S.E. (2007). Calculus, 9th Ed. Pearson Prentice Hall.</div>
+      </div>
+    </div>
+    <div class="g3">
+      <div class="hcard" onclick="go('pg-input',document.querySelector('[data-page=pg-input]'))">
+        <div class="hci">⊞</div>
+        <div class="pt" style="justify-content:center">Input Parameter</div>
+        <div style="font-size:13px;color:rgba(245,237,214,0.5);line-height:1.7">Masukkan dimensi kaki &amp; konfigurasi sepatu secara lengkap</div>
+      </div>
+      <div class="hcard" onclick="go('pg-calc',document.querySelector('[data-page=pg-calc]'))">
+        <div class="hci">∫</div>
+        <div class="pt" style="justify-content:center">Perhitungan Integral</div>
+        <div style="font-size:13px;color:rgba(245,237,214,0.5);line-height:1.7">Langkah demi langkah kalkulasi kalkulus arc length</div>
+      </div>
+      <div class="hcard" onclick="go('pg-result',document.querySelector('[data-page=pg-result]'))">
+        <div class="hci">◉</div>
+        <div class="pt" style="justify-content:center">Hasil Rekomendasi</div>
+        <div style="font-size:13px;color:rgba(245,237,214,0.5);line-height:1.7">Panjang tali optimal &amp; ukuran komersial yang tepat</div>
+      </div>
+    </div>
+    <div class="sh">Tentang Aplikasi</div>
+    <div class="panel">
+      <div class="pt">Latar Belakang &amp; Metode</div>
+      <div style="font-size:14px;color:rgba(245,237,214,0.62);line-height:2.1;">
+        Aplikasi ini menggunakan <strong style="color:var(--kg)">formula panjang busur (arc length)</strong> dari kalkulus integral untuk menghitung panjang tali sepatu yang optimal.<br><br>
+        Tali sepatu dimodelkan sebagai kumpulan <strong style="color:var(--kg)">segmen garis lurus f(x) = mx + c</strong>, sehingga turunannya konstan (f'(x)=m) dan integral dapat diselesaikan eksak: <span style="color:var(--kgl)">L = √(1+m²)·(b−a)</span>.<br><br>
+        <strong style="color:var(--kg)">Tiga metode lacing yang dimodelkan:</strong><br>
+        &bull; <strong>Criss-Cross</strong> — Diagonal menyilang, slope m=Δy/W, integrand=√(1+m²)>1<br>
+        &bull; <strong>Military</strong> — Horizontal murni, slope m=0, integrand=1 (minimum)<br>
+        &bull; <strong>Sawtooth</strong> — Horizontal per baris + diagonal bergantian (pola N berulang)<br><br>
+        <strong style="color:var(--kg)">Desain</strong> terinspirasi motif tenun <em>Uis Nipes</em> Batak Karo, Sumatera Utara — melambangkan kekuatan, identitas, dan kebanggaan budaya Karo.
+      </div>
+    </div>
+  </div>
+  <div class="karo-zigzag" style="margin-top:auto;"></div>
+  <div class="karo-stripe"></div>
+  <footer>MOTIF UIS NIPES · BATAK KARO · SUMATERA UTARA &nbsp;·&nbsp; ILMU KOMPUTER FMIPA &nbsp;·&nbsp; PURCELL EDISI 9</footer>
+</section>
+
+
+<!-- ========== INPUT PARAMETER ========== -->
+<section class="page" id="pg-input">
+  <div class="karo-stripe"></div>
+  <div class="pg-header">
+    <div class="pg-ornament">◆ &nbsp; ◇ &nbsp; ◆ &nbsp; ◇ &nbsp; ◆</div>
+    <h1>INPUT PARAMETER</h1>
+    <p>Dimensi Kaki &amp; Konfigurasi Sepatu</p>
+  </div>
+  <div class="wrap">
+    <div class="gi">
+      <div class="panel">
+        <div class="pt">Dimensi Kaki</div>
+        <div class="fg">
+          <div class="fl">Panjang kaki<span class="fv" id="v-panjang">26.0 cm</span></div>
+          <input type="range" id="r-panjang" min="20" max="32" value="26" step="0.5">
+          <div class="xbox">Diukur dari tumit hingga ujung jari terpanjang. Rata-rata dewasa Indonesia: 24–28 cm.</div>
+        </div>
+        <div class="fg">
+          <div class="fl">Lebar kaki<span class="fv" id="v-lebar">9.0 cm</span></div>
+          <input type="range" id="r-lebar" min="6" max="14" value="9" step="0.5">
+          <div class="xbox">Lebar bagian terlebar telapak. Nilai ini dipakai sebagai jarak antar lubang (W) dalam formula arc length.</div>
+        </div>
+        <div class="fg">
+          <div class="fl">Tinggi punggung kaki<span class="fv" id="v-tinggi">3.5 cm</span></div>
+          <input type="range" id="r-tinggi" min="2" max="6" value="3.5" step="0.5">
+        </div>
+        <div class="fg">
+          <div class="fl">Lengkungan kaki (arch)<span class="fv" id="v-arch">Normal</span></div>
+          <input type="range" id="r-arch" min="1" max="3" value="2" step="1">
+          <div class="xbox" id="arch-hint">Lengkungan normal — paling umum. Faktor koreksi k = 1.05</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="pt">Parameter Sepatu</div>
+        <div class="fg">
+          <div class="fl">Jumlah pasang lubang<span class="fv" id="v-holes">6 pasang</span></div>
+          <input type="range" id="r-holes" min="3" max="9" value="6" step="1">
+          <div class="xbox">Jumlah baris lubang di satu sisi sepatu. Sneaker umum: 6–7 pasang. Boots: 8–9 pasang.</div>
+        </div>
+        <div class="fg">
+          <div class="fl">Diameter eyelet<span class="fv" id="v-eyelet">5.0 mm</span></div>
+          <input type="range" id="r-eyelet" min="3" max="8" value="5" step="0.5">
+          <div class="xbox">Diameter lubang eyelet (cm). Menambah panjang via ½π×d per lubang saat tali berbelok.</div>
+        </div>
+        <div class="fg">
+          <div class="fl">Metode lacing</div>
+          <select id="s-method" onchange="update()">
+            <option value="criss">Criss-Cross Lacing</option>
+            <option value="military">Military (Straight) Lacing</option>
+            <option value="sawtooth">Sawtooth Lacing</option>
+          </select>
+        </div>
+        <div class="fg">
+          <div class="fl">Panjang ikatan</div>
+          <select id="s-knot" onchange="update()">
+            <option value="25">Bow standar (+25 cm)</option>
+            <option value="35">Double bow (+35 cm)</option>
+            <option value="20">Loop / slip knot (+20 cm)</option>
+            <option value="40">Ikatan panjang (+40 cm)</option>
+          </select>
+          <div class="xbox">
+            <strong>Panjang ikatan</strong> = tali ekstra untuk membuat simpul di ujung setelah semua lubang terlacing.<br>
+            • <strong>Bow standar 25 cm</strong>: simpul kupu-kupu satu kali, cukup untuk kebanyakan sepatu.<br>
+            • <strong>Double bow 35 cm</strong>: simpul dua kali agar tidak mudah terbuka, cocok anak-anak.<br>
+            • <strong>Loop 20 cm</strong>: simpul slip sederhana, mudah dilepas.
+          </div>
+        </div>
+        <div class="fg">
+          <div class="fl">Panjang ujung tali (per sisi)</div>
+          <select id="s-tip" onchange="update()">
+            <option value="10">Ujung pendek (10 cm)</option>
+            <option value="15">Ujung sedang (15 cm)</option>
+            <option value="20">Ujung panjang (20 cm)</option>
+          </select>
+          <div class="xbox">
+            <strong>Ujung tali per sisi</strong> = sisa tali yang menggantung keluar dari lubang paling bawah (kiri &amp; kanan), tempat aglet/ujung plastik berada.<br>
+            Total = 2 × nilai ini (karena ada dua sisi: kiri dan kanan).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ringkasan Cepat -->
+    <div class="sh">Ringkasan Cepat</div>
+    <div class="g3">
+      <div class="qstat hi"><div class="qv" id="qs-total">—</div><div class="ql">Total Panjang Kalkulasi (cm)</div></div>
+      <div class="qstat"><div class="qv" id="qs-buy">—</div><div class="ql">Ukuran Beli Komersial (cm)</div></div>
+      <div class="qstat"><div class="qv" id="qs-mth" style="font-size:18px;">—</div><div class="ql">Metode Lacing</div></div>
+    </div>
+
+    <!-- Penjelasan kenapa beli berbeda -->
+    <div style="background:rgba(139,26,26,0.12);border:1px solid rgba(200,150,12,0.2);border-radius:4px;padding:14px 18px;margin-top:12px;">
+      <div style="font-size:12px;color:rgba(245,237,214,0.6);line-height:1.9;">
+        <strong style="color:var(--kg)">Mengapa ukuran beli berbeda dari total kalkulasi?</strong><br>
+        Tali sepatu diproduksi dan dijual dalam ukuran standar pabrik: <strong style="color:var(--kgl)">45, 60, 75, 90, 100, 120, 140, 160, 180, 200 cm</strong>.<br>
+        Hasil kalkulasi dibulatkan ke ukuran komersial terdekat <em>di atas</em> nilai kalkulasi agar tali tidak terlalu pendek.<br>
+        Contoh: kalkulasi = <strong>148.2 cm</strong> → 140 cm terlalu pendek → beli <strong style="color:var(--kgl)">160 cm</strong>.
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:1.8rem;">
+      <button class="ctabtn" onclick="go('pg-calc',document.querySelector('[data-page=pg-calc]'))">LIHAT PERHITUNGAN DETAIL →</button>
+    </div>
+  </div>
+  <footer>KALKULATOR TALI SEPATU · UIS NIPES KARO</footer>
+</section>
+
+
+<!-- ========== DIAGRAM LACING ========== -->
+<section class="page" id="pg-diagram">
+  <div class="karo-stripe"></div>
+  <div class="pg-header">
+    <div class="pg-ornament">✦ &nbsp; ✧ &nbsp; ✦</div>
+    <h1>DIAGRAM LACING</h1>
+    <p>Visualisasi Pola Tali pada Sepatu</p>
+  </div>
+  <div class="wrap">
+    <div class="ltabs">
+      <button class="ltab on" id="dt-criss"    onclick="setDM('criss')">Criss-Cross</button>
+      <button class="ltab"    id="dt-military" onclick="setDM('military')">Military</button>
+      <button class="ltab"    id="dt-sawtooth" onclick="setDM('sawtooth')">Sawtooth</button>
+    </div>
+    <div class="g2">
+      <div class="panel">
+        <div class="pt">Diagram 2D</div>
+        <canvas id="cvLace" class="sc" width="490" height="315"></canvas>
+        <div class="lbox" id="lbox"></div>
+      </div>
+      <div class="panel" style="overflow-y:auto;">
+        <div class="pt">Detail Metode</div>
+        <div id="dm-content" style="font-size:13px;color:rgba(245,237,214,0.65);line-height:2;"></div>
+      </div>
+    </div>
+  </div>
+  <footer>KALKULATOR TALI SEPATU · UIS NIPES KARO</footer>
+</section>
+
+
+<!-- ========== SEPATU 3D ========== -->
+<section class="page" id="pg-3d">
+  <div class="karo-stripe"></div>
+  <div class="pg-header">
+    <div class="pg-ornament">◈ &nbsp; ◇ &nbsp; ◈</div>
+    <h1>VISUALISASI SEPATU 3D</h1>
+    <p>Model 3D Interaktif · Hover untuk Rotasi</p>
+  </div>
+  <div class="wrap">
+    <div class="ltabs">
+      <button class="ltab on" id="t3-criss"    onclick="set3D('criss')">Criss-Cross</button>
+      <button class="ltab"    id="t3-military" onclick="set3D('military')">Military</button>
+      <button class="ltab"    id="t3-sawtooth" onclick="set3D('sawtooth')">Sawtooth</button>
+    </div>
+    <div class="g2">
+      <div class="panel" style="min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <div class="pt">Model 3D</div>
+        <div id="ctn3d" style="width:100%;"></div>
+        <div style="font-size:11px;color:rgba(200,150,12,0.3);text-align:center;margin-top:10px;font-style:italic;">Hover untuk rotasi · Motif Karo Uis Nipes di tumit sepatu</div>
+      </div>
+      <div class="panel">
+        <div class="pt">Spesifikasi Aktif</div>
+        <div id="d3-info" style="font-size:13px;color:rgba(245,237,214,0.65);line-height:2;margin-bottom:1rem;"></div>
+        <div class="sgrid">
+          <div class="scard"><div class="sv" id="s3-total">—</div><div class="sl">Total (cm)</div></div>
+          <div class="scard"><div class="sv" id="s3-lacing">—</div><div class="sl">Lacing (cm)</div></div>
+          <div class="scard"><div class="sv" id="s3-holes">—</div><div class="sl">Lubang</div></div>
+          <div class="scard"><div class="sv" id="s3-k">—</div><div class="sl">Arch k</div></div>
+          <div class="scard"><div class="sv" id="s3-buy" style="font-size:15px;">—</div><div class="sl">Beli (cm)</div></div>
+          <div class="scard"><div class="sv" id="s3-intg">—</div><div class="sl">Integrand</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>KALKULATOR TALI SEPATU · UIS NIPES KARO</footer>
+</section>
+
+
+<!-- ========== PERHITUNGAN INTEGRAL ========== -->
+<section class="page" id="pg-calc">
+  <div class="karo-stripe"></div>
+  <div class="pg-header">
+    <div class="pg-ornament">∫ &nbsp; ∂ &nbsp; ∫</div>
+    <h1>PERHITUNGAN KALKULUS INTEGRAL</h1>
+    <p>Langkah Demi Langkah · Arc Length · Purcell §5.4</p>
+  </div>
+  <div class="wrap">
+    <div class="g2">
+      <div>
+        <div class="sh">Langkah-Langkah Perhitungan</div>
+        <div id="steps-box">
+          <div class="empty">Masukkan parameter di halaman "Input Parameter" untuk memulai kalkulasi...</div>
+        </div>
+      </div>
+      <div>
+        <div class="sh">Tabel Segmen</div>
+        <div class="panel" style="overflow-x:auto;">
+          <div class="pt">Detail Per Segmen Tali</div>
+          <table id="seg-tbl" style="width:100%;font-size:12px;border-collapse:collapse;">
+            <thead>
+              <tr style="color:var(--kg);font-family:var(--fd);font-size:9px;letter-spacing:1px;">
+                <th style="padding:8px 6px;text-align:left;border-bottom:1px solid rgba(200,150,12,0.2)">Segmen</th>
+                <th style="padding:8px 6px;text-align:right;border-bottom:1px solid rgba(200,150,12,0.2)">Slope m</th>
+                <th style="padding:8px 6px;text-align:right;border-bottom:1px solid rgba(200,150,12,0.2)">√(1+m²)</th>
+                <th style="padding:8px 6px;text-align:right;border-bottom:1px solid rgba(200,150,12,0.2)">Panjang (cm)</th>
+              </tr>
+            </thead>
+            <tbody id="seg-body">
+              <tr><td colspan="4" style="padding:12px;color:rgba(200,150,12,0.3);font-style:italic;">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sh">Rumus Referensi</div>
+        <div class="panel">
+          <div class="pt">Formula Kalkulus</div>
+          <div style="font-size:13px;color:rgba(245,237,214,0.62);line-height:2.3;">
+            <span style="color:var(--kg)">Arc Length (Purcell §5.4, hlm.302):</span><br>
+            L = ∫<sub>a</sub><sup>b</sup> √[ 1+(dy/dx)² ] dx<br><br>
+            <span style="color:var(--kg)">Segmen linear f(x)=mx+c:</span><br>
+            f'(x)=m → L = √(1+m²)·(b−a)<br><br>
+            <span style="color:var(--kg)">Faktor arch (Ashford, 2002):</span><br>
+            k<sub>flat</sub>=0.95 | k<sub>normal</sub>=1.05 | k<sub>high</sub>=1.18<br><br>
+            <span style="color:var(--kg)">Kontribusi eyelet:</span><br>
+            L<sub>ey</sub> = n × ½π × d<sub>eyelet</sub>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>KALKULATOR TALI SEPATU · PURCELL §5.4 · UIS NIPES KARO</footer>
+</section>
+
+
+<!-- ========== GRAFIK KURVA ========== -->
+<section class="page" id="pg-grafik">
+  <div class="karo-stripe"></div>
+  <div class="pg-header">
+    <div class="pg-ornament">⌇ &nbsp; ⌇ &nbsp; ⌇</div>
+    <h1>GRAFIK KURVA LACING</h1>
+    <p>Visualisasi Matematika Setiap Metode Pengikatan</p>
+  </div>
+  <div class="wrap">
+    <div class="g3">
+      <div class="ccrd"><div class="ct">Criss-Cross — Path Diagonal</div><div class="cd">m=Δy/W, integrand=√(1+m²) &gt; 1</div><div class="cw"><canvas id="chartC"></canvas></div></div>
+      <div class="ccrd"><div class="ct">Military — Horizontal + Vertikal</div><div class="cd">Horizontal: m=0, integrand=1 (minimum)</div><div class="cw"><canvas id="chartM"></canvas></div></div>
+      <div class="ccrd"><div class="ct">Sawtooth — Pola N Berulang</div><div class="cd">Horizontal per baris + diagonal bergantian</div><div class="cw"><canvas id="chartS"></canvas></div></div>
+    </div>
+    <div class="g3" style="margin-top:1.2rem;">
+      <div class="ccrd"><div class="ct">Perbandingan Panjang</div><div class="cd">Bar: lacing vs total per metode</div><div class="cw"><canvas id="chartCmp"></canvas></div></div>
+      <div class="ccrd"><div class="ct">Total vs Jumlah Lubang</div><div class="cd">Pertumbuhan panjang untuk n=3–9 pasang</div><div class="cw"><canvas id="chartH"></canvas></div></div>
+      <div class="ccrd"><div class="ct">Fungsi Integrand √(1+m²)</div><div class="cd">Nilai integrand sebagai fungsi slope m</div><div class="cw"><canvas id="chartI"></canvas></div></div>
+    </div>
+  </div>
+  <footer>KALKULATOR TALI SEPATU · UIS NIPES KARO</footer>
+</section>
+
+
+<!-- ========== HASIL & REKOMENDASI ========== -->
+<section class="page" id="pg-result">
+  <div class="karo-stripe"></div>
+  <div class="pg-header">
+    <div class="pg-ornament">◉ &nbsp; ◎ &nbsp; ◉</div>
+    <h1>HASIL &amp; REKOMENDASI</h1>
+    <p>Panjang Tali Optimal Berdasarkan Kalkulasi Integral</p>
+  </div>
+  <div class="wrap">
+    <div class="g2">
+      <div>
+        <div class="rhero">
+          <div class="rl">Panjang Tali Direkomendasikan</div>
+          <div class="rn" id="res-total">—</div>
+          <div class="ru">cm</div>
+          <div class="rb" id="res-buy">Beli ukuran: —</div>
+        </div>
+        <div class="sgrid">
+          <div class="scard"><div class="sv" id="res-lacing">—</div><div class="sl">Lacing (cm)</div></div>
+          <div class="scard"><div class="sv" id="res-add">—</div><div class="sl">Ikatan+Ujung (cm)</div></div>
+          <div class="scard"><div class="sv" id="res-segs">—</div><div class="sl">Segmen</div></div>
+          <div class="scard"><div class="sv" id="res-m">—</div><div class="sl">Slope m</div></div>
+          <div class="scard"><div class="sv" id="res-i">—</div><div class="sl">Integrand</div></div>
+          <div class="scard"><div class="sv" id="res-k">—</div><div class="sl">Arch Factor k</div></div>
+        </div>
+        <div style="margin-top:12px;font-size:11px;color:rgba(200,150,12,0.36);font-style:italic;line-height:1.9;">
+          * Dibulatkan ke ukuran komersial terdekat di atas kalkulasi<br>
+          * Ukuran tersedia: 45,60,75,90,100,120,140,160,180,200 cm<br>
+          * Faktor k = koreksi lengkungan punggung kaki (arch)
+        </div>
+      </div>
+      <div class="panel">
+        <div class="pt">Perbandingan Ketiga Metode</div>
+        <div id="cmp-box" style="font-size:13px;line-height:2.2;"></div>
+      </div>
+    </div>
+  </div>
+  <footer>KALKULATOR TALI SEPATU · UIS NIPES KARO</footer>
+</section>
+
+
+<!-- ========== REFERENSI ILMIAH ========== -->
+<section class="page" id="pg-ref">
+  <div class="karo-stripe"></div>
+  <div class="pg-header">
+    <div class="pg-ornament">⊟ &nbsp; ⊞ &nbsp; ⊟</div>
+    <h1>REFERENSI ILMIAH</h1>
+    <p>Landasan Teoritis &amp; Pustaka</p>
+  </div>
+  <div class="wrap">
+    <div class="g2">
+      <div class="panel">
+        <div class="pt">Referensi Utama</div>
+        <div style="font-size:13px;color:rgba(245,237,214,0.62);line-height:2.2;">
+          <div style="border-left:2px solid var(--kg);padding-left:14px;margin-bottom:20px;">
+            <div style="color:var(--kg);font-family:var(--fd);font-size:9px;letter-spacing:2.5px;margin-bottom:5px;">BUKU TEKS UTAMA</div>
+            Purcell, E. J., Varberg, D., &amp; Rigdon, S. E. (2007).<br>
+            <em>Calculus, 9th Edition</em>. Pearson Prentice Hall.<br>
+            <span style="color:rgba(200,150,12,0.45);font-size:11px;">§5.4 — Length of a Plane Curve, hlm. 302–308.</span>
+          </div>
+          <div style="border-left:2px solid var(--kr);padding-left:14px;margin-bottom:20px;">
+            <div style="color:var(--kg);font-family:var(--fd);font-size:9px;letter-spacing:2.5px;margin-bottom:5px;">PENELITIAN LACING TERBAIK</div>
+            Polster, B. (2002). What is the best way to lace your shoes?<br>
+            <em>Nature</em>, 420, 476. doi:10.1038/420476a<br>
+            <span style="color:rgba(200,150,12,0.45);font-size:11px;">Membuktikan secara matematis metode lacing terkuat dan terpendek.</span>
+          </div>
+          <div style="border-left:2px solid rgba(200,150,12,0.5);padding-left:14px;margin-bottom:20px;">
+            <div style="color:var(--kg);font-family:var(--fd);font-size:9px;letter-spacing:2.5px;margin-bottom:5px;">DOKUMENTASI METODE LACING</div>
+            Lam, I. (2006). <em>Ian's Shoelace Site</em>.<br>
+            Criss-Cross, Military, Sawtooth lacing patterns.<br>
+            <span style="color:rgba(200,150,12,0.45);font-size:11px;">https://www.fieggen.com/shoelace/</span>
+          </div>
+          <div style="border-left:2px solid rgba(200,150,12,0.5);padding-left:14px;">
+            <div style="color:var(--kg);font-family:var(--fd);font-size:9px;letter-spacing:2.5px;margin-bottom:5px;">ANTROPOMETRI KAKI</div>
+            Ashford, R. L. (2002). Patient footwear education.<br>
+            <em>Journal of Orthopaedic Nursing</em>, 6(1), 12–17.<br>
+            <span style="color:rgba(200,150,12,0.45);font-size:11px;">Data arch factor: pes planus k=0.95, normal k=1.05, pes cavus k=1.18.</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="pt">Derivasi Formula Arc Length</div>
+        <div style="font-size:13px;color:rgba(245,237,214,0.62);line-height:2.3;">
+          <span style="color:var(--kg)">Penurunan dari Kalkulus Dasar:</span><br>
+          Kurva y=f(x) pada [a,b], elemen kurva:<br>
+          ds = √(dx²+dy²) = √(1+(dy/dx)²)·dx<br>
+          L = ∫<sub>a</sub><sup>b</sup> √[1+(f'(x))²] dx<br><br>
+          <span style="color:var(--kg)">Kasus Segmen Linear f(x)=mx+c:</span><br>
+          f'(x) = m (konstan)<br>
+          L = √(1+m²) · ∫<sub>a</sub><sup>b</sup> dx = <strong style="color:var(--kgl)">√(1+m²)·(b−a)</strong><br><br>
+          <span style="color:var(--kg)">Nilai Integrand per Metode:</span><br>
+          Criss-cross: m=Δy/W → √(1+m²) > 1<br>
+          Military: m=0 → √(1+0²) = <strong style="color:var(--kgl)">1 (minimum)</strong><br>
+          Sawtooth: m=Δy/W (bergantian) → √(1+m²) > 1<br><br>
+          <span style="color:var(--kg)">Zona Lacing Efektif:</span><br>
+          72% dari panjang kaki (area dari lubang 1 s/d n)
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>KALKULATOR TALI SEPATU · UIS NIPES KARO</footer>
+</section>
+
+</div><!-- /main -->
+
+<script src="js/calculator.js"></script>
+<script src="js/visualizer.js"></script>
+<script>
+/* ================================================================
+   APP CONTROLLER
+================================================================ */
+
+let dm='criss', m3='criss';  // diagram method, 3D method
+
+/* ── SIDEBAR TOGGLE ── */
+document.getElementById('sbToggle').addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.toggle('collapsed');
+  document.getElementById('main').classList.toggle('wide');
+});
+
+/* ── PAGE NAVIGATION ── */
+function go(pgId, navEl){
+  document.querySelectorAll('.page').forEach(s=>s.classList.remove('on'));
+  const tgt=document.getElementById(pgId);
+  if(tgt) tgt.classList.add('on');
+  document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('active'));
+  if(navEl) navEl.classList.add('active');
+
+  const p=getP();
+  if(pgId==='pg-diagram') { setTimeout(()=>renderDiagram(),50); }
+  if(pgId==='pg-3d')      { setTimeout(()=>render3D(),50); }
+  if(pgId==='pg-calc')    { renderCalc(p); }
+  if(pgId==='pg-grafik')  { setTimeout(()=>VZ.buildCharts(p),100); }
+  if(pgId==='pg-result')  { renderResult(p); }
+}
+
+/* ── READ INPUTS ── */
+function getP(){
+  return {
+    panjang: parseFloat(document.getElementById('r-panjang').value),
+    lebar:   parseFloat(document.getElementById('r-lebar').value),
+    tinggi:  parseFloat(document.getElementById('r-tinggi').value),
+    arch:    parseInt(document.getElementById('r-arch').value),
+    holes:   parseInt(document.getElementById('r-holes').value),
+    eyelet:  parseFloat(document.getElementById('r-eyelet').value),
+    knot:    parseInt(document.getElementById('s-knot').value),
+    tip:     parseInt(document.getElementById('s-tip').value)
+  };
+}
+function getM(){ return document.getElementById('s-method').value; }
+
+/* ── RENDER DIAGRAM ── */
+function renderDiagram(){
+  const p=getP(), sc=window.SC, mi=sc.MINFO[dm];
+  VZ.drawLacing('cvLace',p,dm);
+  document.getElementById('lbox').innerHTML=`<strong style="color:var(--kg)">${mi.name}:</strong> ${mi.desc}`;
+
+  const r=sc.calc(p,dm);
+  document.getElementById('dm-content').innerHTML=`
+    <div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(200,150,12,0.1);">
+      <div style="color:var(--kg);font-family:var(--fd);font-size:9px;letter-spacing:2px;margin-bottom:6px;">DESKRIPSI</div>
+      ${mi.desc}
+    </div>
+    <div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(200,150,12,0.1);">
+      <div style="color:var(--kg);font-family:var(--fd);font-size:9px;letter-spacing:2px;margin-bottom:6px;">MODEL MATEMATIKA</div>
+      ${mi.math}
+    </div>
+    <div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(200,150,12,0.1);">
+      <div style="color:var(--kg);font-family:var(--fd);font-size:9px;letter-spacing:2px;margin-bottom:6px;">KELEBIHAN</div>
+      ${mi.pros}
+    </div>
+    <div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(200,150,12,0.1);">
+      <div style="color:var(--kg);font-family:var(--fd);font-size:9px;letter-spacing:2px;margin-bottom:6px;">KEKURANGAN</div>
+      ${mi.cons}
+    </div>
+    <div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(200,150,12,0.1);">
+      <div style="color:var(--kg);font-family:var(--fd);font-size:9px;letter-spacing:2px;margin-bottom:6px;">HASIL KALKULASI AKTIF</div>
+      Slope: <strong style="color:var(--kg)">${r.slope.toFixed(4)}</strong> &nbsp;|&nbsp;
+      Integrand: <strong style="color:var(--kg)">${r.intg.toFixed(4)}</strong><br>
+      Panjang lacing: <strong style="color:var(--kg)">${r.lacing.toFixed(2)} cm</strong><br>
+      Total: <strong style="color:var(--kg)">${r.fin.toFixed(2)} cm</strong>
+      → <span style="font-family:var(--fd);color:var(--kgl);font-size:17px;">${sc.nearest(r.fin)} cm</span>
+    </div>
+    <div style="background:rgba(139,26,26,0.1);border:1px solid rgba(200,150,12,0.14);border-radius:4px;padding:10px 14px;font-size:11px;color:rgba(200,150,12,0.52);font-style:italic;line-height:1.8;">
+      <strong style="color:rgba(200,150,12,0.7);font-style:normal;">Referensi:</strong><br>
+      ${mi.ref}<br>${mi.ref2}
+    </div>`;
+}
+function setDM(m){ dm=m; ['criss','military','sawtooth'].forEach(x=>document.getElementById('dt-'+x).classList.toggle('on',x===m)); renderDiagram(); }
+
+/* ── RENDER 3D ── */
+function render3D(){
+  const p=getP(), sc=window.SC;
+  VZ.drawShoe3D('ctn3d',p,m3);
+  const r=sc.calc(p,m3), mi=sc.MINFO[m3];
+  document.getElementById('d3-info').innerHTML=`<strong style="color:${mi.color}">${mi.name}:</strong><br>${mi.desc}`;
+  document.getElementById('s3-total').textContent  = Math.round(r.fin);
+  document.getElementById('s3-lacing').textContent = r.lacing.toFixed(1);
+  document.getElementById('s3-holes').textContent  = r.n;
+  document.getElementById('s3-k').textContent      = r.archK.toFixed(2);
+  document.getElementById('s3-buy').textContent    = sc.nearest(r.fin);
+  document.getElementById('s3-intg').textContent   = r.intg.toFixed(4);
+}
+function set3D(m){ m3=m; ['criss','military','sawtooth'].forEach(x=>document.getElementById('t3-'+x).classList.toggle('on',x===m)); render3D(); }
+
+/* ── RENDER CALC ── */
+function renderCalc(p){
+  const sc=window.SC, method=getM(), r=sc.calc(p,method);
+  document.getElementById('steps-box').innerHTML = sc.stepsHTML(r,p);
+  const tbody=document.getElementById('seg-body');
+  tbody.innerHTML=r.segs.map(s=>`
+    <tr style="border-bottom:1px solid rgba(200,150,12,0.07);">
+      <td style="padding:7px 6px;color:rgba(245,237,214,0.68)">${s.lbl}</td>
+      <td style="padding:7px 6px;text-align:right;color:var(--ka)">${s.m===Infinity?'∞':s.m===0?'0.000':s.m.toFixed(4)}</td>
+      <td style="padding:7px 6px;text-align:right;color:var(--kg)">${s.i===null?'—':s.i.toFixed(4)}</td>
+      <td style="padding:7px 6px;text-align:right;font-family:var(--fd);color:var(--kg)">${s.len.toFixed(3)}</td>
+    </tr>`).join('');
+}
+
+/* ── RENDER RESULT ── */
+function renderResult(p){
+  const sc=window.SC, method=getM(), r=sc.calc(p,method);
+  document.getElementById('res-total').textContent  = Math.round(r.fin);
+  document.getElementById('res-buy').textContent    = 'Beli ukuran: '+sc.nearest(r.fin)+' cm';
+  document.getElementById('res-lacing').textContent = r.lacing.toFixed(1);
+  document.getElementById('res-add').textContent    = r.add;
+  document.getElementById('res-segs').textContent   = r.segs.length;
+  document.getElementById('res-m').textContent      = r.slope.toFixed(3);
+  document.getElementById('res-i').textContent      = r.intg.toFixed(4);
+  document.getElementById('res-k').textContent      = r.archK.toFixed(2);
+
+  const rc=sc.calc(p,'criss'), rm=sc.calc(p,'military'), rs=sc.calc(p,'sawtooth');
+  document.getElementById('cmp-box').innerHTML=[
+    {lbl:'Criss-Cross',r:rc,c:'#C8960C'},
+    {lbl:'Military',   r:rm,c:'#E05555'},
+    {lbl:'Sawtooth',   r:rs,c:'#E8B820'}
+  ].map(({lbl,r,c})=>`
+    <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(200,150,12,0.1);border-radius:4px;padding:12px;margin-bottom:9px;">
+      <div style="color:${c};font-family:var(--fd);font-size:9px;letter-spacing:2px;margin-bottom:5px;">${lbl}</div>
+      <div style="display:flex;gap:18px;font-size:13px;color:rgba(245,237,214,0.62);flex-wrap:wrap;">
+        <span>Lacing: <strong style="color:${c}">${r.lacing.toFixed(1)} cm</strong></span>
+        <span>Total: <strong style="color:${c}">${r.fin.toFixed(1)} cm</strong></span>
+        <span>Beli: <strong style="color:var(--kgl);font-family:var(--fd)">${sc.nearest(r.fin)} cm</strong></span>
+      </div>
+    </div>`).join('');
+}
+
+/* ── MAIN UPDATE ── */
+function update(){
+  const p=getP(), method=getM(), sc=window.SC;
+
+  document.getElementById('v-panjang').textContent = p.panjang.toFixed(1)+' cm';
+  document.getElementById('v-lebar').textContent   = p.lebar.toFixed(1)+' cm';
+  document.getElementById('v-tinggi').textContent  = p.tinggi.toFixed(1)+' cm';
+  document.getElementById('v-arch').textContent    = sc.ARCH_LABELS[p.arch];
+  document.getElementById('v-holes').textContent   = p.holes+' pasang';
+  document.getElementById('v-eyelet').textContent  = p.eyelet.toFixed(1)+' mm';
+  document.getElementById('arch-hint').textContent = sc.ARCH_TIPS[p.arch];
+
+  const r=sc.calc(p,method);
+  document.getElementById('qs-total').textContent = Math.round(r.fin);
+  document.getElementById('qs-buy').textContent   = sc.nearest(r.fin);
+  document.getElementById('qs-mth').textContent   = sc.MINFO[method].name.split(' ')[0];
+
+  const aid=document.querySelector('.page.on')?.id;
+  if(aid==='pg-diagram') renderDiagram();
+  if(aid==='pg-3d')      render3D();
+  if(aid==='pg-calc')    renderCalc(p);
+  if(aid==='pg-result')  renderResult(p);
+  if(aid==='pg-grafik')  VZ.buildCharts(p);
+
+  window._p=p; window._r=r;
+}
+
+/* ── EVENTS ── */
+['r-panjang','r-lebar','r-tinggi','r-arch','r-holes','r-eyelet'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',update);
+});
+['s-knot','s-tip','s-method'].forEach(id=>{
+  document.getElementById(id).addEventListener('change',update);
+});
+
+/* ── INIT ── */
+update();
+</script>
+</body>
+</html>
